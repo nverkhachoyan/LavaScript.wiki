@@ -31,3 +31,29 @@ In a function where the `<ReturnType>` is anything other than Void, the final st
 Calling a function can be done in the form:\
 `<FunctionName>(<params>)`\
 Wherein `<params>` is a list of comma-seperated values which correspond directly to the list of parameters provided during function declaration.
+
+### Classes and Objects
+Being an OOPL, the ability to declare and instantiate classes is very important for LavaScript's functionality. Defining a class can take multiple forms, depending on whether or not the user wishes to create a class from scratch or create one as a child of a preexisting class.\
+The most basic form of class declaration takes the form:\
+```
+class <ClassName> {
+    <Fields>;
+    <Constructor>;
+    <Methods>;
+}
+```
+Wherein `<ClassName>` refers to the desired name of the class.\
+In the case of a class which inherits from another class, declaration is mostly the same, except for the usage of the `extends` keyword, as well as some differences in the constructor (elaborated upon in the constructor subsection)
+
+```
+class <ClassName> extends <SuperClass>{
+    <Fields>;
+    <Constructor>;
+    <Methods>;
+}
+```
+
+#### Class Fields
+A class may have an arbitrary amount of fields declared within it.\
+Fields in a class are declared very similarly to the way in which [variables](/wiki/usage#Variables) are declared using the `let <FieldName>:<Type>;` syntax, except for the fact that fields __cannot__ be assigned during declaration in the way variables can.\
+Instead, any assignments must occur either within the [constructor](/wiki/usage#Constructor) or within [methods](/wiki/usage#Methods).
