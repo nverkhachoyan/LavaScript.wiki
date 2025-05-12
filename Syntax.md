@@ -9,6 +9,7 @@ Wherein `<VarName>` represents the desired name of your variable, and `<Type>` r
 If so desired, variable declarations can also be immediately followed by assignment by using the form:\
 `let <VarName>:<Type> = <Value>;`\
 Wherein `<Value>` refers to a value with a type matching that of `<Type>`
+***
 
 ## Functions
 Function declarations take the form:
@@ -22,6 +23,8 @@ In a function where the `<ReturnType>` is anything other than Void, the final st
 Calling a function can be done in the form:\
 `<FunctionName>(<params>)`\
 Wherein `<params>` is a list of comma-seperated values which correspond directly to the list of parameters provided during function declaration.
+
+***
 
 ## Classes and Objects
 Being an OOPL, the ability to declare and instantiate classes is very important for LavaScript's functionality. Defining a class can take multiple forms, depending on whether or not the user wishes to create a class from scratch or create one as a child of a preexisting class.\
@@ -109,4 +112,5 @@ class Square {
         {this.side = side;}
     }
 }
-````
+```
+***
