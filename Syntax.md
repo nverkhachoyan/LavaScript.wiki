@@ -53,7 +53,7 @@ There are three unary operators available for use in the LavaScript language, al
 - `!`: The unary NOT operator is used for negation of boolean expressions, and will return the logical inverse of its operand. For instance, `!true` is equivalent to `false`
 
 #### Binary Operators
-There are five binary operators available for use in the LavaScript language, all of which take the form `<exp1><operator><exp2>`, wherein `<exp1>` and `<exp2>` are of the same type:
+There are several binary operators available for use in the LavaScript language, all of which take the form `<exp1><operator><exp2>`, wherein `<exp1>` and `<exp2>` are of the same type:
 - `+`: The binary plus operator's behavior depends on the types of its operands, and both must be of the same type
   - In the case where `<exp1>` and `<exp2>` are both of type Int, the binary plus operator performs arithmetic addition on the operands and returns the result. In this case, the operator is both commutative and associative. For instance, `1 + 2 + 3`, `3 + 2 + 1`, and `1 + (2 + 3)` are equivalent and all evaluate to `6`
   - In the case where `<exp1>` and `<exp2>` are both of type Str, the binary plus operator performs string concatenation on the expressions and returns the result. In this case, the operator is associative, but _not_ commutative. For instance, `("Hello" + " ") + "World"` and `"Hello" + (" " + "World")` are equivalent and both evaluate to `"Hello World"`, however neither is equivalent to `"World" + " " + "Hello"`.
@@ -62,7 +62,11 @@ There are five binary operators available for use in the LavaScript language, al
 - `*`: The multiplication operator only works on operands of type Int. Upon evaluation, it performs arithmetic multiplication on its operands, and is both associative and commutative. As such, `(2 * 3) * 4`, `2 * (3 * 4)`, and `2 * (4 * 3)` are all equivalent, and all evaluate to `24`
 - `/`: The division operator only works on operands of type Int. Upon evaluation, it performs arithmetic division on its operands, and is neither associative nor commutative. For instance, `(12 / 3) / 4` evaluates to `1`, however `12 / (3 / 4)` evaluates to `16` and `12 / (4 / 3)` is equivalent to `9`
   - Do note, despite LavaScript syntactically only supporting integer numbers, its target language, JavaScript, has no functional distinction between integers and floats when performing calculations, and as such, during execution, `3/4` will be evaluated to `0.75`. This is the only way in which non-integer numbers can be utilized in LavaScript
-
+- The boolean comparators all produce boolean outputs as the result of performing comparisons on their operands. Due to producing boolean values no matter the type of the operand, chaining these values is not officially supported
+  - `<`: The less-than operator returns whether or not `<exp1>` is strictly less than `<exp2>`. For operands of type Int, this is via simple numerical value. For operands of type Str, this is done via lexicographic sorting
+    - For instance, `1 < 2` and `"a" < "b"` both return `true`, while `2 < 1` and `"b" < "a"` both return `false`
+  - `>`: The greater-than operator returns whether or not `<exp1>` is strictly greater than `<exp2>`. For operands of type Int, this is via simple numerical value. For operands of type Str, this is done via lexicographic sorting
+    - For instance, `2 > 1` and `"b" > "a"` both return `true`, while `1 > 2` and `"a" > "b"` both return `false`
 
 ***
 
