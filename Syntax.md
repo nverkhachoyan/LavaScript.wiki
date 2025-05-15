@@ -1,5 +1,45 @@
 # Syntax
-The syntax of LavaScript is fairly similar to many imperative OOP languages, wherein a program is made up of a collection of variable declarations, function declarations, class declarations, and statements. 
+The syntax of LavaScript is fairly similar to many imperative OOP languages, wherein a program is made up of a collection of expressions, function declarations, class declarations, and statements.
+
+## Expressions
+As with many languages, one of the fundamental building blocks of LavaScript are expressions. There are a variety of different expressions available to the user which each build upon each other to form the expression system as a whole.\
+
+### Basic Expressions
+These expressions form the base of the expression system, and therefore understanding the ones available to the user is very important for writing code in LavaScript.
+
+#### Integer Literals
+Any and all integer literals are primary expressions, and can be used anywhere an expression is called for, so long as the type is valid. To use an integer literal in your code, simply type the number out in the code with no additional necessary syntax.
+
+#### String Literals
+String literals are primary expressions used for storing textual data, and can be utilized anywhere an expression of the type Str is needed. String literals are formed by enclosing a series of characters within two `"` characters. For instance, to create a string which holds the phrase Hello World, it would be written as `"Hello World"`.\
+In addition to ordinary alphanumeric characters, there are a variety of escaped characters which can be used for formatting. These can be accessed by typing '\' followed by one of the following special characters:
+- `\`: This allows for the typing of the `\` character within a string. For instance, `"Hello\\World"` will display as `Hello\World`
+- `"`: This allows for the typing of the `"` character within a string without termination. For instance, `"\"Hello World\""` will display as `"Hello World"`
+- `'`: This allows for the typing of the `'` character within a string. For instance, `"\'Hello World\'"` will display as `'Hello World'`
+- `t`: This represents a "tab", and allows for additional spacing. For instance, `"Hello\tWorld"` will display as `Hello	World`
+- `n`: This represents the newline character, and allows for the splitting of a string across lines. for instance, `"Hello\nWorld"` will display as
+    ```
+    Hello
+    World
+    ```
+- 'r': This represents the carriage return character which, in most cases, functions equivalently to the newline character.
+
+#### Variable Names
+The name of any variable is itself an expression, and can be used wherever an expression of the same type as the variable is used.
+
+#### Boolean Values
+The two boolean values `true` and `false` are themselves expressions, and can be used whenever a boolean value is required.
+
+#### Function Calls
+Function calls are themselves expressions, and as such can be used in any place an expression would be used. When called, the function will evaluate to its return value. For more information on function calls, please see the section on [function syntax](#functions).
+
+#### Object Instantiation
+Instantiating an object is an expression, and will return the relevant object upon instantiation. This takes the form of `new <ClassName>(<params>)`, where `<ClassName>` refers to the class you wish to instantiate, and `<params>` refers to the parameters required by the class's constructor. For more information on Object instantiation, please see the section on [class and object syntax](#classes-and-objects).
+
+#### Method Calls
+Much like how function calls are expressions, method calls are also expressions, and function in much the same way as function calls. For more information, please see the section on [methods](#class-methods).
+
+***
 
 ## Variables
 Variable declarations take the form:\
