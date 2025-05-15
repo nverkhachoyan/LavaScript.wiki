@@ -39,6 +39,31 @@ Instantiating an object is an expression, and will return the relevant object up
 #### Method Calls
 Much like how function calls are expressions, method calls are also expressions, and function in much the same way as function calls. For more information, please see the section on [methods](#class-methods).
 
+#### Object Fields
+Object fields operate much the same way that basic variable expressions do, in that they immediately return their stored values. For more information, please see the section on [class fields](#class-fields).
+
+
+### Operator Expressions
+The LavaScript language provides many built-in operators for use with expressions which themselves are expressions, returning values upon evaluation.
+
+#### Unary Operators
+There are three unary operators available for use in the LavaScript language, all with the format `<operator><exp>`:
+- `-`: The negation operator can be used on expressions of the Int type to negate them. Mathematically, this is equivalent to multiplication by -1, and as such, `-x` and `-1 * x` are equivalent
+- `+`: The unary plus operator can be used on expressions of any type to attempt to coerce them into the type Int. This relies on JavaScript type coercion rules, and will not be elaborated upon here
+- `!`: The unary NOT operator is used for negation of boolean expressions, and will return the logical inverse of its operand. For instance, `!true` is equivalent to `false`
+
+#### Binary Operators
+There are five binary operators available for use in the LavaScript language, all of which take the form `<exp1><operator><exp2>`, wherein `<exp1>` and `<exp2>` are of the same type:
+- `+`: The binary plus operator's behavior depends on the types of its operands, and both must be of the same type
+  - In the case where `<exp1>` and `<exp2>` are both of type Int, the binary plus operator performs arithmetic addition on the operands and returns the result. In this case, the operator is both commutative and associative. For instance, `1 + 2 + 3`, `3 + 2 + 1`, and `1 + (2 + 3)` are equivalent and all evaluate to `6`
+  - In the case where `<exp1>` and `<exp2>` are both of type Str, the binary plus operator performs string concatenation on the expressions and returns the result. In this case, the operator is associative, but _not_ commutative. For instance, `("Hello" + " ") + "World"` and `"Hello" + (" " + "World")` are equivalent and both evaluate to `"Hello World"`, however neither is equivalent to `"World" + " " + "Hello"`.
+- `-`: The binary subtraction operator only works on operands of type Int. Upon evaluation, it performs arithmetic subtraction on its operands, subracting the value of `<exp2>` from `<exp1>`. 
+  - Please note this operator is neither associative nor commutative. For instance, `(3 - 2) - 1` evaluates to `0`, however `3 - (2 - 1)` evaluates to `2` and `3 - (1 - 2)` evaluates to `4`
+- `*`: The multiplication operator only works on operands of type Int. Upon evaluation, it performs arithmetic multiplication on its operands, and is both associative and commutative. As such, `(2 * 3) * 4`, `2 * (3 * 4)`, and `2 * (4 * 3)` are all equivalent, and all evaluate to `24`
+- `/`: The division operator only works on operands of type Int. Upon evaluation, it performs arithmetic division on its operands, and is neither associative nor commutative. For instance, `(12 / 3) / 4` evaluates to `1`, however `12 / (3 / 4)` evaluates to `16` and `12 / (4 / 3)` is equivalent to `9`
+  - Do note, despite LavaScript syntactically only supporting integer numbers, its target language, JavaScript, has no functional distinction between integers and floats when performing calculations, and as such, during execution, `3/4` will be evaluated to `0.75`. This is the only way in which non-integer numbers can be utilized in LavaScript
+
+
 ***
 
 ## Variables
