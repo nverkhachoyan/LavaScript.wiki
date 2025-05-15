@@ -9,6 +9,15 @@ Wherein `<VarName>` represents the desired name of your variable, and `<Type>` r
 If so desired, variable declarations can also be immediately followed by assignment by using the form:\
 `let <VarName>:<Type> = <Value>;`\
 Wherein `<Value>` refers to a value with a type matching that of `<Type>`
+
+### Example
+The following code snippet shows both ways of declaring variables
+```
+let var1: Int;
+let var2: Int = 5;
+```
+In the above snippet, both variables are declared. However, only var2 has any actual data assigned to it, in this case being the integer 5, and as such, only var2 can be used at this point.\
+Also note, even though a value has not been assigned to var1, its type (Int) _has_ been assigned, and as such any future values held by var1 will be of the same type.
 ***
 
 ## Functions
@@ -24,6 +33,16 @@ Calling a function can be done in the form:\
 `<FunctionName>(<params>)`\
 Wherein `<params>` is a list of comma-seperated values which correspond directly to the list of parameters provided during function declaration.
 
+### Example
+The following code snippet shows 2 examples of function declaration, one which returns a value, and another which has the type Void.
+```
+fun returner(n: Int) -> Int {
+    return n;
+}
+fun incrementer(n: Int) -> Void {
+    n = n + 1;
+}
+```
 ***
 
 ## Classes and Objects
@@ -105,7 +124,7 @@ class Rectangle {
     }
 }
 
-class Square {
+class Square extends Rectangle {
     let side: Int;
     init(side: Int){
         super(side, side);
