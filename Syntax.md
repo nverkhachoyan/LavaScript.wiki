@@ -10,7 +10,7 @@ If so desired, variable declarations can also be immediately followed by assignm
 `let <VarName>:<Type> = <Value>;`\
 Wherein `<Value>` refers to a value with a type matching that of `<Type>`
 
-### Example
+### Example Code
 The following code snippet shows both ways of declaring variables
 ```
 let var1: Int;
@@ -33,7 +33,7 @@ Calling a function can be done in the form:\
 `<FunctionName>(<params>)`\
 Wherein `<params>` is a list of comma-seperated values which correspond directly to the list of parameters provided during function declaration.
 
-### Example
+### Example Code
 The following code snippet shows 2 examples of function declaration, one which returns a value, and another which has the type Void.
 ```
 fun returner(n: Int) -> Int {
