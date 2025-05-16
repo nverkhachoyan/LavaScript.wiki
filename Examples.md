@@ -53,3 +53,45 @@ println(fibonacci(n));
 n = n + 1;
 }
 ```
+
+## Class and Object Inheritance Example
+The following code shows class definition, inheritance, and instantiation, as well as method calls and field access.
+```
+class Rectangle {
+    let width: Int;
+    let height: Int;
+    init(width: Int, height: Int){
+       {this.width = width;
+        this.height = height;}
+    }
+    meth area() -> Int {
+        return this.width * this.height;
+    }
+    meth perimeter() -> Int {
+        return 2 * this.width + 2 * this.height;
+    }
+}
+
+class Square extends Rectangle {
+    let side: Int;
+    init(side: Int){
+        super(side, side);
+        {this.side = side;}
+    }
+}
+
+let rec1: Rectangle = new Rectangle(2,4);
+let sqr1: Square = new Square(3);
+
+println("rec1 area:");
+println(rec1.area());
+println("rec1 perimeter:");
+println(rec1.perimeter());
+println("rec1 width:");
+println(rec1.width);
+
+println("sqr1 area:");
+println(sqr1.area());
+println("sqr1 perimeter:");
+println(sqr1.perimeter());
+```
