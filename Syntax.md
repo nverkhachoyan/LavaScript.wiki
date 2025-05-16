@@ -243,7 +243,7 @@ class <ClassName> extends <SuperClass>{
 
 ### Class Fields
 A class may have an arbitrary amount of fields declared within it.\
-Fields in a class are declared very similarly to the way in which [variables](#Variables) are declared using the `let <FieldName>:<Type>;` syntax, except for the fact that fields __cannot__ be assigned during declaration in the way variables can. Instead, any assignments must occur either within the [constructor](#class-Constructor) or within [methods](#class-Methods).\
+Fields in a class are declared very similarly to the way in which [variables](#Variable-statements) are declared using the `let <FieldName>:<Type>;` syntax, except for the fact that fields __cannot__ be assigned during declaration in the way variables can. Instead, any assignments must occur either within the [constructor](#class-Constructor) or within [methods](#class-Methods).\
 Fields can be accessed outside a class using the `<ClassName>.<FieldName>` syntax, and can be accessed from within the class using the `this.<FieldName>` syntax.\
 
 ### Class Constructor
