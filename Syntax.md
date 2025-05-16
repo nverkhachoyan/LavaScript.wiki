@@ -153,6 +153,27 @@ else {
   <elsestmts>
 }
 ```
+In this code, the `<elsestmts>` will only execute if `<expr>` evaluates to false and the `<ifstmts>` do not execute.
+
+#### Example Code
+The following example code will only print an output if `i` is less than 5. Assume that `i` has been previously initialized to a value
+```
+if(i < 5){
+  print("true");
+}
+```
+The following example code will print the output string "true" if `i` is less than 5, and "false" otherwise
+```
+if(i < 5) {
+  print("true");
+}
+else {
+  print("false");
+}
+```
+
+### Return Statements
+The `return` statement is a special type of statement only usable within the bodies of [functions](#functions) and [methods](#class-methods). This statement is used to determine the value that function/method returns upon execution. For more information, please see the sections on [functions](#functions) and [methods](#class-methods).
 ***
 
 ## Functions
@@ -178,6 +199,25 @@ fun incrementer(n: Int) -> Void {
     n = n + 1;
 }
 ```
+
+### Block Statements
+Block statements are merely an encapsulation of other statements, and are used when you need to group multiple statements into a single functional block. They are formed as so:
+```
+{
+  <stmts>
+}
+```
+
+### Print Statements
+`print()` and `println()` statements are used to provide visible output to the user by means of outputting text to the command line. They can be used as follows:
+```
+print(<expr>);
+println(<expr>);
+```
+In both cases, the string representation of the expression `<expr>` will be outputted to the command line.
+- Note that for expressions which hold values of a type other than Int, Str, or Boolean, the string representation of the value may not be intuitive. This is an effect of how objects are held in memory.
+- Also note that, due to the way JavaScript handles printing to the console, both `print()` and `println()` will print their results on a new line, making them functionally interchangeable.
+- Also note that, despite being functionally statements in that they produce no result of their own and instead are used only for their side-effects, `print()` and `println()` are internally classified as expressions. This may lead to the compiler allowing the user to use these in places which do not make sense, and as such, users are heavily encouraged to not do this.
 ***
 
 ## Classes and Objects
