@@ -62,11 +62,18 @@ There are several binary operators available for use in the LavaScript language,
 - `*`: The multiplication operator only works on operands of type Int. Upon evaluation, it performs arithmetic multiplication on its operands, and is both associative and commutative. As such, `(2 * 3) * 4`, `2 * (3 * 4)`, and `2 * (4 * 3)` are all equivalent, and all evaluate to `24`
 - `/`: The division operator only works on operands of type Int. Upon evaluation, it performs arithmetic division on its operands, and is neither associative nor commutative. For instance, `(12 / 3) / 4` evaluates to `1`, however `12 / (3 / 4)` evaluates to `16` and `12 / (4 / 3)` is equivalent to `9`
   - Do note, despite LavaScript syntactically only supporting integer numbers, its target language, JavaScript, has no functional distinction between integers and floats when performing calculations, and as such, during execution, `3/4` will be evaluated to `0.75`. This is the only way in which non-integer numbers can be utilized in LavaScript
-- The boolean comparators all produce boolean outputs as the result of performing comparisons on their operands. Due to producing boolean values no matter the type of the operand, chaining these values is not officially supported
+- The comparators all produce boolean outputs as the result of performing comparisons on their operands. Due to producing boolean values no matter the type of the operand, chaining these values is not officially supported
   - `<`: The less-than operator returns whether or not `<exp1>` is strictly less than `<exp2>`. For operands of type Int, this is via simple numerical value. For operands of type Str, this is done via lexicographic sorting
     - For instance, `1 < 2` and `"a" < "b"` both return `true`, while `2 < 1` and `"b" < "a"` both return `false`
   - `>`: The greater-than operator returns whether or not `<exp1>` is strictly greater than `<exp2>`. For operands of type Int, this is via simple numerical value. For operands of type Str, this is done via lexicographic sorting
     - For instance, `2 > 1` and `"b" > "a"` both return `true`, while `1 > 2` and `"a" > "b"` both return `false`
+  - `<=`: The less-than or equal to operator functions in much the same way as the less-than operator, with the additional qualifier that, in cases where `<exp1>` and `<exp2>` hold the same value, it returns `true`.
+  - `>=`: The greater-than or equal to operator functions in much the same way as the greater-than operator, with the additional qualifier that, in cases where `<exp1>` and `<exp2>` hold the same value, it returns `true`.
+  - `==`: The equivalency operator returns `true` if `<exp1>` and `<exp2>` hold the same value, and returns `false` otherwise
+  - `!=`: The non-equivalency operator returns `false` if `<exp1>` and `<exp2>` hold the same value, and returns `true` otherwise
+- The boolean operators exclusively take in operands of type boolean, and are both commutative and associative. There are two such operators in LavaScript:
+  - `&&`: The logical AND operator returns `true` if __both__ operands are `true`, and returns `false` in all other cases
+  - `||`: the logical OR operator returns `true` if either operand is `true`, and returns `false` only if both operands are `false`
 
 ***
 
