@@ -76,17 +76,25 @@ There are several binary operators available for use in the LavaScript language,
   - `||`: the logical OR operator returns `true` if either operand is `true`, and returns `false` only if both operands are `false`
 
 ***
+## Statements
+As with most languages built under an imperative/OOP paradigm, the bulk of computation in LavaScript is achieved through the usage of statements. These take a variety of forms, and are primarily used as a means of controlling the flow of the program, as well as managing state. Note: LavaScript as a language ignores whitespace formatting, and only uses terminating semicolons to mark the end of statements.
 
-## Variables
+
+### Variable Statements
+One of the most basic types of statements in LavaScript are statements used to control variables within the program. This includes variable declaration statements, as well as variable assignment statements.\
 Variable declarations take the form:\
 `let <VarName>:<Type>;`\
 Wherein `<VarName>` represents the desired name of your variable, and `<Type>` represents the desired variable type, being either one of the default types provided by the language or the name of a class.
+
+Variable assignment is used to store a value in a variable, either to store a value in an otherwise uninitialized variable or change the currently stored value of the variable (variables in LavaScript are mutable). These assignments take the form:\
+`<VarName> = <exp>;`\
+Wherein `<VarName>` refers to an already existing variable, and `<exp>` refers to any expression which evaluates to the same type as the variable.
 
 If so desired, variable declarations can also be immediately followed by assignment by using the form:\
 `let <VarName>:<Type> = <Value>;`\
 Wherein `<Value>` refers to a value with a type matching that of `<Type>`
 
-### Example Code
+#### Example Code
 The following code snippet shows both ways of declaring variables
 ```
 let var1: Int;
@@ -94,6 +102,57 @@ let var2: Int = 5;
 ```
 In the above snippet, both variables are declared. However, only var2 has any actual data assigned to it, in this case being the integer 5, and as such, only var2 can be used at this point.\
 Also note, even though a value has not been assigned to var1, its type (Int) _has_ been assigned, and as such any future values held by var1 will be of the same type.
+
+### While Loops
+Being an imperative language, LavaScript relies on loops in order to handle repetition, and as such, the `while` loop is an extremely important tool for users of the language to understand. The while loop takes the following form:
+```
+while(<expr>){
+  <stmts>
+}
+```
+In the above syntax, `<expr>` refers to a boolean expression used to control the length of the loop, usually a composition of the boolean operators and comparators. So long as `<expr>` evaluates to `true`, the `<stmts>` inside the loop will continue to execute. Once `<expr>` evaluates to false, the loop will terminate, and execution will continue through the rest of the program.
+
+#### Break
+The `break` statement is a unique statement, in that it can only be used in the body of a `while` loop. Upon execution, the `break` statement immediately terminates the loop it resides in, and forces program execution to jump to after the loop. This is useful in cases wherein the user would like to end a loop before it reaches the end.
+
+#### Example Code
+The following snippet shows a `while` loop being used to execute a print statement 10 times:
+```
+let i: Int = 0;
+while(i < 10) {
+  println(i);
+  i = i + 1
+}
+```
+The following snippet shows a `while` loop with a break statement inside it. This one will only print once:
+```
+let i: Int = 0;
+while(i < 10) {
+  println(i);
+  i = i + 1
+  break;
+}
+```
+
+### If Statements
+`if` statements allow for conditional code execution, greatly increasing the versatility of the programs which can be written in LavaScript. `if` statements take the following form:\
+```
+if(<expr>){
+  <stmts>
+}
+```
+In the above syntax, `<expr>` refers to a boolean expression, usually a composition of boolean operators and comparators, and is used to determine whether or not the `<stmts>` inside the body execute. In the case that `<expr>` evaluates to `true`, the body of the `if` statement is executed, otherwise, the body is skipped over entirely program execution continues immediately after the end of the statement.
+
+#### Else Statements
+If the user wishes for an alternative body of code to be executed in the event that the condition of the `if` statement fails, the `else` statement can be used. This statement immediately follows the `if` statement, as shown below:
+```
+if(<expr>){
+  <ifstmts>
+}
+else {
+  <elsestmts>
+}
+```
 ***
 
 ## Functions
